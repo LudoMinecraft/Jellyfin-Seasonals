@@ -51,6 +51,12 @@ public class SeasonalsController : ControllerBase
             return NotFound($"Resource not found: {resourceName}");
         }
 
+        // Versioned URLs (engine.js?v=...) never change, so browsers may keep them
+        if (Request.Query.ContainsKey("v"))
+        {
+            Response.Headers["Cache-Control"] = "public, max-age=31536000, immutable";
+        }
+
         string contentType = GetContentType(path);
         return File(stream, contentType);
     }
@@ -62,6 +68,7 @@ public class SeasonalsController : ControllerBase
         if (path.EndsWith(".png", StringComparison.OrdinalIgnoreCase)) return "image/png";
         if (path.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase)) return "image/jpeg";
         if (path.EndsWith(".gif", StringComparison.OrdinalIgnoreCase)) return "image/gif";
+        if (path.EndsWith(".webp", StringComparison.OrdinalIgnoreCase)) return "image/webp";
         if (path.EndsWith(".svg", StringComparison.OrdinalIgnoreCase)) return "image/svg+xml";
         return "application/octet-stream";
     }

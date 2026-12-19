@@ -1,0 +1,17 @@
+{
+  "name": "jellyfin-seasonals-engine",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --minify --format=iife --global-name=SeasonalsEngine --target=es2019 --legal-comments=inline --outfile=../Jellyfin.Plugin.Seasonals/Web/engine.js",
+    "dev": "esbuild src/index.js --bundle --format=iife --global-name=SeasonalsEngine --target=es2019 --outfile=../Jellyfin.Plugin.Seasonals/Web/engine.js --watch=forever --servedir=../Jellyfin.Plugin.Seasonals/Web --serve=8099"
+  },
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

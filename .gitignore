@@ -7,3 +7,4 @@ artifacts
 *.md
 !README.md
 !CONTRIBUTING.md
+node_modules/

@@ -10,7 +10,7 @@
     window.seasonalsLoaded = true;
 
     // MARK: Version
-    const PLUGIN_VERSION = '3.4.1.0';
+    const PLUGIN_VERSION = '4.0.0.0';
 
     const STATE = {
         jellyfinData: {
@@ -18,191 +18,17 @@
         }
     };
 
-    const ThemeConfigs = {
-        autumn: {
-            css: '../Seasonals/Resources/autumn.css',
-            js: '../Seasonals/Resources/autumn.js',
-            containerClass: 'autumn-container'
-        },
-        birthday: {
-            css: '../Seasonals/Resources/birthday.css',
-            js: '../Seasonals/Resources/birthday.js',
-            containerClass: 'birthday-container'
-        },
-        carnival: {
-            css: '../Seasonals/Resources/carnival.css',
-            js: '../Seasonals/Resources/carnival.js',
-            containerClass: 'carnival-container'
-        },
-        cherryblossom: {
-            css: '../Seasonals/Resources/cherryblossom.css',
-            js: '../Seasonals/Resources/cherryblossom.js',
-            containerClass: 'cherryblossom-container'
-        },
-        christmas: {
-            css: '../Seasonals/Resources/christmas.css',
-            js: '../Seasonals/Resources/christmas.js',
-            containerClass: 'christmas-container'
-        },
-        earthday: {
-            css: '../Seasonals/Resources/earthday.css',
-            js: '../Seasonals/Resources/earthday.js',
-            containerClass: 'earthday-container'
-        },
-        easter: {
-            css: '../Seasonals/Resources/easter.css',
-            js: '../Seasonals/Resources/easter.js',
-            containerClass: 'easter-container'
-        },
-        eid: {
-            css: '../Seasonals/Resources/eid.css',
-            js: '../Seasonals/Resources/eid.js',
-            containerClass: 'eid-container'
-        },
-        eurovision: {
-            css: '../Seasonals/Resources/eurovision.css',
-            js: '../Seasonals/Resources/eurovision.js',
-            containerClass: 'eurovision-container'
-        },
-        filmnoir: {
-            css: '../Seasonals/Resources/filmnoir.css',
-            js: '../Seasonals/Resources/filmnoir.js',
-            containerClass: 'filmnoir-container'
-        },
-        fireworks: {
-            css: '../Seasonals/Resources/fireworks.css',
-            js: '../Seasonals/Resources/fireworks.js',
-            containerClass: 'fireworks'
-        },
-        frost: {
-            css: '../Seasonals/Resources/frost.css',
-            js: '../Seasonals/Resources/frost.js',
-            containerClass: 'frost-container'
-        },
-        friday13: {
-            css: '../Seasonals/Resources/friday13.css',
-            js: '../Seasonals/Resources/friday13.js',
-            containerClass: 'friday13-container'
-        },
-        halloween: {
-            css: '../Seasonals/Resources/halloween.css',
-            js: '../Seasonals/Resources/halloween.js',
-            containerClass: 'halloween-container'
-        },
-        hearts: {
-            css: '../Seasonals/Resources/hearts.css',
-            js: '../Seasonals/Resources/hearts.js',
-            containerClass: 'hearts-container'
-        },
-        marioday: {
-            css: '../Seasonals/Resources/marioday.css',
-            js: '../Seasonals/Resources/marioday.js',
-            containerClass: 'marioday-container'
-        },
-        matrix: {
-            css: '../Seasonals/Resources/matrix.css',
-            js: '../Seasonals/Resources/matrix.js',
-            containerClass: 'matrix-container'
-        },
-        nightsky: {
-            css: '../Seasonals/Resources/nightsky.css',
-            js: '../Seasonals/Resources/nightsky.js',
-            containerClass: 'nightsky-container'
-        },
-        oktoberfest: {
-            css: '../Seasonals/Resources/oktoberfest.css',
-            js: '../Seasonals/Resources/oktoberfest.js',
-            containerClass: 'oktoberfest-container'
-        },
-        olympia: {
-            css: '../Seasonals/Resources/olympia.css',
-            js: '../Seasonals/Resources/olympia.js',
-            containerClass: 'olympia-container'
-        },
-        oscar: {
-            css: '../Seasonals/Resources/oscar.css',
-            js: '../Seasonals/Resources/oscar.js',
-            containerClass: 'oscar-container'
-        },
-        pride: {
-            css: '../Seasonals/Resources/pride.css',
-            js: '../Seasonals/Resources/pride.js',
-            containerClass: 'pride-container'
-        },
-        rain: {
-            css: '../Seasonals/Resources/rain.css',
-            js: '../Seasonals/Resources/rain.js',
-            containerClass: 'rain-container'
-        },
-        resurrection: {
-            css: '../Seasonals/Resources/resurrection.css',
-            js: '../Seasonals/Resources/resurrection.js',
-            containerClass: 'resurrection-container'
-        },
-        santa: {
-            css: '../Seasonals/Resources/santa.css',
-            js: '../Seasonals/Resources/santa.js',
-            containerClass: 'santa-container'
-        },
-        snowfall: {
-            css: '../Seasonals/Resources/snowfall.css',
-            js: '../Seasonals/Resources/snowfall.js',
-            containerClass: 'snowfall-container'
-        },
-        snowflakes: {
-            css: '../Seasonals/Resources/snowflakes.css',
-            js: '../Seasonals/Resources/snowflakes.js',
-            containerClass: 'snowflakes'
-        },
-        snowstorm: {
-            css: '../Seasonals/Resources/snowstorm.css',
-            js: '../Seasonals/Resources/snowstorm.js',
-            containerClass: 'snowstorm-container'
-        },
-        space: {
-            css: '../Seasonals/Resources/space.css',
-            js: '../Seasonals/Resources/space.js',
-            containerClass: 'space-container'
-        },
-        spooky: {
-            css: '../Seasonals/Resources/spooky.css',
-            js: '../Seasonals/Resources/spooky.js',
-            containerClass: 'spooky-container'
-        },
-        sports: {
-            css: '../Seasonals/Resources/sports.css',
-            js: '../Seasonals/Resources/sports.js',
-            containerClass: 'sports-container'
-        },
-        spring: {
-            css: '../Seasonals/Resources/spring.css',
-            js: '../Seasonals/Resources/spring.js',
-            containerClass: 'spring-container'
-        },
-        starwars: {
-            css: '../Seasonals/Resources/starwars.css',
-            js: '../Seasonals/Resources/starwars.js',
-            containerClass: 'starwars-container'
-        },
-        storm: {
-            css: '../Seasonals/Resources/storm.css',
-            js: '../Seasonals/Resources/storm.js',
-            containerClass: 'storm-container'
-        },
-        summer: {
-            css: '../Seasonals/Resources/summer.css',
-            js: '../Seasonals/Resources/summer.js',
-            containerClass: 'summer-container'
-        },
-        underwater: {
-            css: '../Seasonals/Resources/underwater.css',
-            js: '../Seasonals/Resources/underwater.js',
-            containerClass: 'underwater-container'
-        },
-        none: {
-            containerClass: 'none'
-        },
-    };
+    const RESOURCES = /seasonals\.js/.test(document.currentScript?.src)
+        ? document.currentScript.src.replace(/seasonals\.js.*$/, '')
+        : '../Seasonals/Resources/';
+
+    // The animations themselves live in engine.js (source: web-src/src/themes.js)
+    const THEMES = [
+        'autumn', 'birthday', 'carnival', 'cherryblossom', 'christmas', 'earthday', 'easter', 'eid', 'eurovision',
+        'filmnoir', 'fireworks', 'frost', 'friday13', 'halloween', 'hearts', 'marioday', 'matrix', 'nightsky',
+        'oktoberfest', 'olympia', 'oscar', 'pride', 'rain', 'resurrection', 'santa', 'snowfall', 'snowflakes',
+        'snowstorm', 'space', 'spooky', 'sports', 'spring', 'starwars', 'storm', 'summer', 'underwater',
+    ];
 
     const CLIENT_MENU_TRANSLATIONS = {
         'en': {
@@ -218,6 +44,11 @@
             playDurationLabel: 'Play Duration (Seconds)',
             playDurationDesc: 'Number of seconds after which effects stop (0 = continuous).',
             playDurationPlaceholder: '0 (Continuous)',
+            performanceLabel: 'Performance',
+            performanceDesc: 'Low saves battery: fewer effects, 30 fps. Auto picks it on battery or on weak devices.',
+            performanceAuto: 'Automatic',
+            performanceHigh: 'High quality',
+            performanceLow: 'Low (saves battery)',
             themeSelectLabel: 'Force Theme',
             themeSelectDesc: 'Select a theme to preview or force it permanently.',
             saveBtn: 'Save & Reload',
@@ -238,6 +69,11 @@
             playDurationLabel: 'Wiedergabedauer (Sekunden)',
             playDurationDesc: 'Anzahl an Sekunden, nach denen die Effekte stoppen (0 = unbegrenzt).',
             playDurationPlaceholder: '0 (Dauerhaft)',
+            performanceLabel: 'Leistung',
+            performanceDesc: 'Niedrig spart Akku: weniger Effekte, 30 fps. Automatisch wählt dies im Akkubetrieb oder auf schwachen Geräten.',
+            performanceAuto: 'Automatisch',
+            performanceHigh: 'Hohe Qualität',
+            performanceLow: 'Niedrig (spart Akku)',
             themeSelectLabel: 'Thema erzwingen',
             themeSelectDesc: 'Wähle ein Thema aus, um es dauerhaft zu erzwingen oder als Vorschau anzuzeigen.',
             saveBtn: 'Speichern & Neu laden',
@@ -258,6 +94,11 @@
             playDurationLabel: 'Duración de reproducción (segundos)',
             playDurationDesc: 'Segundos tras los cuales se detienen los efectos (0 = continuo).',
             playDurationPlaceholder: '0 (Continuo)',
+            performanceLabel: 'Rendimiento',
+            performanceDesc: 'Bajo ahorra batería: menos efectos, 30 fps. Automático lo elige con batería o en dispositivos lentos.',
+            performanceAuto: 'Automático',
+            performanceHigh: 'Alta calidad',
+            performanceLow: 'Bajo (ahorra batería)',
             themeSelectLabel: 'Forzar Tema',
             themeSelectDesc: 'Selecciona un tema para previsualizarlo o forzarlo permanentemente.',
             saveBtn: 'Guardar y recargar',
@@ -278,6 +119,11 @@
             playDurationLabel: 'Durée d\'affichage (secondes)',
             playDurationDesc: 'Nombre de secondes après lesquelles les effets s\'arrêtent (0 = continu).',
             playDurationPlaceholder: '0 (Continu)',
+            performanceLabel: 'Performances',
+            performanceDesc: 'Basse économise la batterie : moins d\'effets, 30 ips. Automatique la choisit sur batterie ou sur un appareil lent.',
+            performanceAuto: 'Automatique',
+            performanceHigh: 'Haute qualité',
+            performanceLow: 'Basse (économise la batterie)',
             themeSelectLabel: 'Forcer le Thème',
             themeSelectDesc: 'Sélectionnez un thème pour le prévisualiser ou le forcer de manière permanente.',
             saveBtn: 'Enregistrer et recharger',
@@ -298,6 +144,11 @@
             playDurationLabel: 'Durata di riproduzione (secondi)',
             playDurationDesc: 'Numero di secondi dopo i quali gli effetti si interrompono (0 = continuo).',
             playDurationPlaceholder: '0 (Continuo)',
+            performanceLabel: 'Prestazioni',
+            performanceDesc: 'Basse risparmiano batteria: meno effetti, 30 fps. Automatico le sceglie a batteria o su dispositivi lenti.',
+            performanceAuto: 'Automatico',
+            performanceHigh: 'Alta qualità',
+            performanceLow: 'Basse (risparmia batteria)',
             themeSelectLabel: 'Forza Tema',
             themeSelectDesc: 'Seleziona un tema per l\'anteprima o forzalo permanentemente.',
             saveBtn: 'Salva e ricarica',
@@ -341,6 +192,8 @@
     const SeasonalSettingsManager = {
         initialized: false,
         config: null,
+        pause() { }, // both replaced once the menu entries are injected
+        resume() { },
 
         init(config) {
             if (this.initialized) return;
@@ -435,16 +288,6 @@
                 const shouldInjectNavbar = menuLocation === 'Navbar' || menuLocation === 'Navbar+Sidebar' || menuLocation === 'Navbar+UserMenu' || menuLocation === 'All' || menuLocation === 'Both';
                 const shouldInjectSidebar = menuLocation === 'Sidebar' || menuLocation === 'Navbar+Sidebar' || menuLocation === 'All' || menuLocation === 'Both';
                 const shouldInjectUserMenu = menuLocation === 'UserMenu' || menuLocation === 'Navbar+UserMenu' || menuLocation === 'All' || menuLocation === 'Both';
-
-                const isVideoPlayerActive = !!(
-                    document.querySelector('.videoPlayerContainer:not(.hide)') ||
-                    document.querySelector('#videoOsdPage:not(.hide)') ||
-                    document.querySelector('.videoOsdBottom') ||
-                    document.querySelector('.headerVideo') ||
-                    window.location.href.includes('/video') ||
-                    window.location.hash.includes('#/video') ||
-                    window.location.hash.includes('videoosd')
-                );
 
                 // 1. Inject to Navbar if "Navbar", "Both" or "All"
                 if (shouldInjectNavbar) {
@@ -749,17 +592,12 @@
                 }
             };
 
+            let frame = 0;
             const observer = new MutationObserver(() => {
-                tryInject();
-                if (debounceTimer) clearTimeout(debounceTimer);
+                // At most one pass per frame, plus one once the page has settled
+                if (!frame) frame = requestAnimationFrame(() => { frame = 0; tryInject(); });
+                clearTimeout(debounceTimer);
                 debounceTimer = setTimeout(tryInject, 150);
-            });
-
-            observer.observe(document.body, {
-                childList: true,
-                subtree: true,
-                attributes: true,
-                attributeFilter: ['aria-hidden', 'class', 'style']
             });
 
             const handleUserAvatarTrigger = (e) => {
@@ -771,11 +609,26 @@
                 }
             };
 
-            document.addEventListener('click', handleUserAvatarTrigger, true);
-            document.addEventListener('touchstart', handleUserAvatarTrigger, { passive: true, capture: true });
-
-            // Initial injection attempt without waiting for mutations
-            tryInject();
+            this.resume = () => {
+                observer.observe(document.body, {
+                    childList: true,
+                    subtree: true,
+                    attributes: true,
+                    attributeFilter: ['aria-hidden', 'class', 'style']
+                });
+                document.addEventListener('click', handleUserAvatarTrigger, true);
+                document.addEventListener('touchstart', handleUserAvatarTrigger, { passive: true, capture: true });
+                tryInject();
+            };
+            this.pause = () => {
+                observer.disconnect();
+                cancelAnimationFrame(frame);
+                frame = 0;
+                clearTimeout(debounceTimer);
+                document.removeEventListener('click', handleUserAvatarTrigger, true);
+                document.removeEventListener('touchstart', handleUserAvatarTrigger, true);
+            };
+            this.resume();
         },
 
         createPopup(anchorElement) {
@@ -830,6 +683,7 @@
             const menuLocationMobileVal = this.getSetting('menuLocationMobile', this.config.ClientMenuLocationMobile || this.config.clientMenuLocationMobile || "Sidebar");
             const userPlayDurationPref = this.getSetting('playDuration', null);
             const serverPlayDuration = (this.config && (this.config.PlayDurationSeconds !== undefined ? this.config.PlayDurationSeconds : this.config.playDurationSeconds)) || 0;
+            const performanceVal = this.getSetting('performanceMode', this.config?.PerformanceMode || 'Auto');
             const playDurationVal = userPlayDurationPref !== null ? userPlayDurationPref : '';
             const playDurationPlaceholder = userPlayDurationPref !== null ? '' : `${serverPlayDuration} (${t.groupGeneral || 'Server'})`;
 
@@ -894,6 +748,16 @@
                         </select>
                     </div>
 
+                    <div class="seasonal-select-container">
+                        <div class="seasonal-select-info">
+                            <span class="seasonal-select-label">${t.performanceLabel}</span>
+                            <span class="seasonal-select-desc">${t.performanceDesc}</span>
+                        </div>
+                        <select id="seasonal-performance-select" class="seasonal-select" tabindex="0">
+                            ${['Auto', 'High', 'Low'].map(m => `<option value="${m}" ${performanceVal === m ? 'selected' : ''}>${t[`performance${m}`]}</option>`).join('')}
+                        </select>
+                    </div>
+
                     <div class="seasonal-input-container">
                         <div class="seasonal-input-info">
                             <span class="seasonal-input-label">${t.playDurationLabel}</span>
@@ -927,7 +791,7 @@
             </div>
             <div class="seasonal-settings-footer">
                 <span id="mb-settings-version">Version ${STATE.jellyfinData.pluginVersion || 'N/A'}</span>
-                <a href="https://github.com/CodeDevMLH/Jellyfin-Seasonals" target="_blank" rel="noopener noreferrer" class="seasonal-github-link">
+                <a href="https://github.com/LudoMinecraft/Jellyfin-Seasonals" target="_blank" rel="noopener noreferrer" class="seasonal-github-link">
                     <svg style="width:14px; height:14px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
                     <span>GitHub</span>
                 </a>
@@ -938,8 +802,7 @@
 
             // Populate forced themes list
             const themeSelect = popup.querySelector('#seasonal-theme-select');
-            Object.keys(ThemeConfigs).forEach(key => {
-                if (key === 'none') return;
+            THEMES.forEach(key => {
                 const option = document.createElement('option');
                 option.value = key;
                 option.textContent = key.charAt(0).toUpperCase() + key.slice(1);
@@ -1154,6 +1017,7 @@
                 this.setSetting('menuLocation', menuLoc);
                 this.setSetting('menuLocationMobile', menuLocMobile);
                 this.setSetting('theme', theme);
+                this.setSetting('performanceMode', popup.querySelector('#seasonal-performance-select').value);
                 if (durationVal === '') {
                     localStorage.removeItem('seasonals-playDuration');
                 } else {
@@ -1211,7 +1075,11 @@
 
     const SeasonalsManager = {
         config: null,
-        _stopTimeout: null,
+        theme: null,
+        running: null,
+        playing: false,
+        slow: false,
+        battery: null,
 
         async init() {
             // Fetch Config
@@ -1219,7 +1087,6 @@
                 const response = await fetch('../Seasonals/Config');
                 if (response.ok) {
                     this.config = await response.json();
-                    window.SeasonalsPluginConfig = this.config;
 
                     if (this.config.IsEnabled === false) {
                         console.log('🎉 Seasonals: Plugin is disabled globally.');
@@ -1234,6 +1101,7 @@
 
             // Initialize Settings UI
             SeasonalSettingsManager.init(this.config);
+            this.watchPage();
 
             // User Preference Check
             let isEnabled = true;
@@ -1261,11 +1129,113 @@
                 return;
             }
 
-            // Apply Theme
-            this.applyTheme(themeName);
+            if (!THEMES.includes(themeName)) {
+                console.error(`🎉 Seasonals: Theme "${themeName}" not found.`);
+                return;
+            }
 
-            // Schedule theme stop if play duration is set
+            // Chromium over HTTPS only; elsewhere getQuality() falls back to "is it a phone?"
+            this.battery = await navigator.getBattery?.().catch(() => null);
+            this.battery?.addEventListener('chargingchange', () => this.restart());
+
+            this.theme = themeName;
+            this.refresh();
             this.scheduleThemeStop();
+        },
+
+        // MARK: Playback guard
+        // While a film plays nothing of this plugin runs: no canvas, no WebGL context, no frame loop, no timer.
+        // All that is left is an observer that waits for the player to be removed from the page.
+        watchPage() {
+            this.pageObserver = new MutationObserver(() => this.refresh());
+            this.pageObserver.observe(document.body, { childList: true, attributes: true, attributeFilter: ['class'] });
+            document.addEventListener('viewshow', () => this.refresh());
+            window.addEventListener('hashchange', () => this.refresh());
+            window.addEventListener('popstate', () => this.refresh());
+            window.navigation?.addEventListener('currententrychange', () => this.refresh());
+            this.refresh();
+        },
+
+        refresh() {
+            const player = document.querySelector('.videoPlayerContainer, .youtubePlayerContainer');
+            const route = /^#!?\/video/.test(window.location.hash); // the player page opens before its <video> exists
+            const playing = route || (!!player && !player.classList.contains('hide'));
+
+            if (player !== this.player || playing !== this.playing) {
+                this.player = player;
+                this.pageObserver.disconnect();
+                // Jellyfin toggles body classes on every mouse move over a film, so stop listening to them then
+                this.pageObserver.observe(document.body, playing
+                    ? { childList: true }
+                    : { childList: true, attributes: true, attributeFilter: ['class'] });
+                if (player) this.pageObserver.observe(player, { attributes: true, attributeFilter: ['class'] });
+            }
+            if (playing !== this.playing) {
+                this.playing = playing;
+                document.body.classList.toggle('seasonals-playing', playing);
+                if (playing) SeasonalSettingsManager.pause(); else SeasonalSettingsManager.resume();
+            }
+
+            // The player is gone but the address has not changed yet. Not every browser reports that change, so look again.
+            clearTimeout(this.recheck);
+            if (route && !player) this.recheck = setTimeout(() => this.refresh(), 1000);
+
+            const hidden = playing
+                || document.body.classList.contains('dashboardDocument')
+                || window.location.hash.includes('mypreferences');
+            if (hidden) this.stopTheme(); else if (this.theme) this.startTheme();
+        },
+
+        startTheme() {
+            if (this.running || this.loading) return;
+
+            if (!window.SeasonalsEngine) {
+                this.loading = true;
+                const script = document.createElement('script');
+                script.src = `${RESOURCES}engine.js?v=${PLUGIN_VERSION}`;
+                script.onload = () => { this.loading = false; this.refresh(); }; // a film may have started meanwhile
+                script.onerror = () => console.error('🎉 Seasonals: Failed to load the animation engine.');
+                document.head.appendChild(script);
+                return;
+            }
+
+            try {
+                const mode = this.getQuality();
+                this.quality = mode.quality;
+                this.running = window.SeasonalsEngine.start({ theme: this.theme, config: this.config, base: RESOURCES, ...mode });
+            } catch (e) {
+                console.warn('🎉 Seasonals: Animations need WebGL 2, which this device does not offer.', e);
+            }
+            if (!this.running) this.theme = null; // disabled by the admin or unsupported: do not try again
+        },
+
+        stopTheme() {
+            this.running?.stop();
+            this.running = null;
+        },
+
+        restart() {
+            if (!this.running || this.getQuality().quality === this.quality) return;
+            this.stopTheme();
+            this.refresh();
+        },
+
+        // MARK: Performance mode
+        getQuality() {
+            const mode = SeasonalSettingsManager.getSetting('performanceMode', this.config?.PerformanceMode || 'Auto');
+            if (mode === 'High' || mode === 'Low') return { quality: mode.toLowerCase() };
+
+            const onBattery = this.battery ? !this.battery.charging : /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+            const weak = navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4 || this.isTv();
+            return {
+                quality: this.slow || onBattery || weak || navigator.connection?.saveData ? 'low' : 'high',
+                still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+                onSlow: () => {
+                    console.log('🎉 Seasonals: Frame rate too low, switching to low performance mode.');
+                    this.slow = true;
+                    this.restart();
+                }
+            };
         },
 
         getPlayDuration() {
@@ -1288,62 +1258,13 @@
             const duration = this.getPlayDuration();
             if (duration > 0) {
                 console.log(`🎉 Seasonals: Play duration set to ${duration} second(s). Effect will stop automatically.`);
-                if (this._stopTimeout) {
-                    clearTimeout(this._stopTimeout);
-                }
-                this._stopTimeout = setTimeout(() => {
-                    this.stopTheme();
+                setTimeout(() => {
+                    this.theme = null;
+                    if (!this.running) return;
+                    this.running.host.classList.remove('seasonals-on'); // fades out in CSS
+                    setTimeout(() => this.stopTheme(), 1500);
                 }, duration * 1000);
             }
-        },
-
-        stopTheme() {
-            console.log('🎉 Seasonals: Stopping seasonal effects after configured play duration.');
-            document.body.classList.add('seasonals-stopping');
-
-            const containers = this.getAllThemeContainers();
-            containers.forEach(el => {
-                el.style.transition = 'opacity 1.5s ease-out';
-                el.style.opacity = '0';
-                el.style.pointerEvents = 'none';
-            });
-
-            setTimeout(() => {
-                document.body.classList.remove('seasonals-stopping');
-                document.body.classList.add('seasonals-stopped');
-
-                if (window.matrixInterval) {
-                    clearInterval(window.matrixInterval);
-                    window.matrixInterval = null;
-                }
-
-                // Remove containers from DOM
-                containers.forEach(el => {
-                    const canvases = el.querySelectorAll('canvas');
-                    canvases.forEach(canvas => canvas.remove());
-                    el.remove();
-                });
-
-                console.log('🎉 Seasonals: Seasonal effects stopped and cleaned up.');
-            }, 1500);
-        },
-
-        getAllThemeContainers() {
-            const selectors = [
-                '.seasonals-container',
-                '.filmnoir-tint',
-                '.filmnoir-effects',
-                '.underwater-fg-container',
-                '.snowflakes',
-                '.fireworks'
-            ];
-            Object.values(ThemeConfigs).forEach(t => {
-                if (t.containerClass && t.containerClass !== 'none') {
-                    selectors.push(`.${t.containerClass}`);
-                }
-            });
-            const uniqueSelectors = [...new Set(selectors)];
-            return Array.from(document.querySelectorAll(uniqueSelectors.join(', ')));
         },
 
         isTv() {
@@ -1436,59 +1357,6 @@
             if (month < targetMonth) return true;
             if (month === targetMonth && day <= targetDay) return true;
             return false;
-        },
-
-        applyTheme(themeName) {
-            const theme = ThemeConfigs[themeName];
-            if (!theme) {
-                console.error(`🎉 Seasonals: Theme "${themeName}" not found.`);
-                return;
-            }
-
-            this.updateThemeContainer(theme.containerClass);
-
-            if (theme.css) this.loadResource('css', theme.css);
-            if (theme.js) this.loadResource('js', theme.js);
-
-            console.log(`🎉 Seasonals: Theme "${themeName}" applied.`);
-        },
-
-        updateThemeContainer(containerClass) {
-            let container = document.querySelector('.seasonals-container');
-            if (!container) {
-                container = document.createElement('div');
-                container.className = 'seasonals-container';
-                document.body.appendChild(container);
-            }
-            container.className = `seasonals-container ${containerClass}`;
-        },
-
-        // helper to resolve paths for local testing vs production
-        resolvePath(path) {
-            if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-                return path.replace('/Seasonals/Resources/', './');
-            }
-            return path;
-        },
-
-        loadResource(type, path) {
-            if (!path) return;
-
-            if (type === 'css') {
-                const link = document.createElement('link');
-                link.rel = 'stylesheet';
-                link.href = path;
-                // link.href = resolvePath(cssPath);
-                link.onerror = () => console.error(`🎉 Seasonals: Failed to load CSS: ${path}`);
-                document.body.appendChild(link);
-            } else if (type === 'js') {
-                const script = document.createElement('script');
-                script.src = path;
-                // script.src = resolvePath(jsPath);
-                script.defer = true;
-                script.onerror = () => console.error(`🎉 Seasonals: Failed to load JS: ${path}`);
-                document.body.appendChild(script);
-            }
         }
     };
 

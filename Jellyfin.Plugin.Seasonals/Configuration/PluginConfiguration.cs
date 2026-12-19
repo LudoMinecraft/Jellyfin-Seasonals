@@ -20,6 +20,7 @@ public class PluginConfiguration : BasePluginConfiguration
         ClientMenuLocationMobile = "Sidebar";
         DisableForTvByDefault = false;
         PlayDurationSeconds = 0;
+        PerformanceMode = "Auto";
         
         Autumn = new AutumnOptions();
         Birthday = new BirthdayOptions();
@@ -88,6 +89,11 @@ public class PluginConfiguration : BasePluginConfiguration
     /// Gets or sets the number of seconds after which seasonal effects stop (0 = unlimited / continuous).
     /// </summary>
     public int PlayDurationSeconds { get; set; }
+
+    /// <summary>
+    /// Gets or sets the default performance mode: Auto, High or Low.
+    /// </summary>
+    public string PerformanceMode { get; set; }
 
     /// <summary>
     /// Gets or sets the client settings menu location.

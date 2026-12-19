@@ -128,6 +128,20 @@
                                         their client settings.</div>
                                 </div>
                                 <div class="selectContainer" style="margin-top: 1.5em;">
+                                    <label class="selectLabel" for="SeasonalsPerformanceMode">Performance Mode</label>
+                                    <select is="emby-select" id="SeasonalsPerformanceMode"
+                                        name="SeasonalsPerformanceMode"
+                                        class="selectLayout emby-select-withcolor emby-select"
+                                        style="width: 100%; -webkit-appearance: menulist; appearance: menulist;">
+                                        <option value="Auto">Automatic (recommended)</option>
+                                        <option value="High">High quality</option>
+                                        <option value="Low">Low performance (saves battery)</option>
+                                    </select>
+                                    <div class="fieldDescription">Low draws fewer effects at 30 fps. Automatic picks it
+                                        on battery power, phones, TVs and weak devices. Nothing is ever drawn while a
+                                        video is playing. Users can override this in their client settings.</div>
+                                </div>
+                                <div class="selectContainer" style="margin-top: 1.5em;">
                                     <label class="selectLabel" for="SeasonalsSelectedSeason">Standard Season</label>
                                     <select is="emby-select" id="SeasonalsSelectedSeason" name="SeasonalsSelectedSeason"
                                         class="selectLayout emby-select-withcolor emby-select"
@@ -2505,6 +2519,7 @@
                         document.querySelector('#SeasonalsAutomateSeasonSelection').checked = config.AutomateSeasonSelection;
                         document.querySelector('#SeasonalsEnableClientSideToggle').checked = config.EnableClientSideToggle !== undefined ? config.EnableClientSideToggle : true;
                         document.querySelector('#SeasonalsDisableForTvByDefault').checked = config.DisableForTvByDefault !== undefined ? config.DisableForTvByDefault : false;
+                        document.querySelector('#SeasonalsPerformanceMode').value = config.PerformanceMode || 'Auto';
                         document.querySelector('#SeasonalsPlayDurationSeconds').value = config.PlayDurationSeconds !== undefined ? config.PlayDurationSeconds : 0;
                         document.querySelector('#SeasonalsClientMenuLocation').value = config.ClientMenuLocation || "Navbar";
                         document.querySelector('#SeasonalsClientMenuLocationMobile').value = config.ClientMenuLocationMobile || "Sidebar";
@@ -2816,6 +2831,7 @@
                     config.AutomateSeasonSelection = document.querySelector('#SeasonalsAutomateSeasonSelection').checked;
                     config.EnableClientSideToggle = document.querySelector('#SeasonalsEnableClientSideToggle').checked;
                     config.DisableForTvByDefault = document.querySelector('#SeasonalsDisableForTvByDefault').checked;
+                    config.PerformanceMode = document.querySelector('#SeasonalsPerformanceMode').value;
                     var durationVal = parseInt(document.querySelector('#SeasonalsPlayDurationSeconds').value, 10);
                     config.PlayDurationSeconds = isNaN(durationVal) || durationVal < 0 ? 0 : durationVal;
                     config.ClientMenuLocation = document.querySelector('#SeasonalsClientMenuLocation').value;

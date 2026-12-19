@@ -605,9 +605,7 @@ body.jellyfin-v12 .seasonal-settings-button:hover {
 .videoPlayerContainer:not(.hide) .seasonal-settings-button,
 .videoPlayerContainer-onTop .seasonal-settings-button,
 #videoOsdPage:not(.hide) .seasonal-settings-button,
-body:has(#videoOsdPage:not(.hide)) .seasonal-settings-button,
-body:has(.videoPlayerContainer:not(.hide)) .seasonal-settings-button,
-body:has(.videoPlayerContainer-onTop) .seasonal-settings-button {
+body.seasonals-playing .seasonal-settings-button {
   display: none !important;
 }
 
@@ -746,4 +744,43 @@ body.seasonals-stopped .underwater-fg-container {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
+}
+/* The single canvas every animation draws on */
+.seasonals-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.seasonals-stage.seasonals-on {
+  opacity: 1;
+}
+
+.seasonals-stage canvas {
+  display: block;
+}
+
+/* Film noir: sepia tint of the whole page */
+.seasonals-noir {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  pointer-events: none;
+  background-color: #8c7355;
+  mix-blend-mode: color;
+}
+
+/* Pride: coloured Jellyfin header (v10.11.x and v12 MUI AppBar) */
+body.pride-active {
+  --jf-palette-AppBar-gradient: linear-gradient(90deg, #E40303, #FF8C00, #FFED00, #008026, #24408E, #732982) !important;
+}
+
+body.pride-active .skinHeader,
+body.pride-active .skinHeader-withBackground,
+body.pride-active .MuiAppBar-root,
+body.pride-active .appHeader {
+  background: linear-gradient(90deg, #E40303, #FF8C00, #FFED00, #008026, #24408E, #732982) !important;
 }
