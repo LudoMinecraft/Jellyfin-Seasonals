@@ -2,6 +2,13 @@
 
 Jellyfin Seasonals is a plugin that adds seasonal themes to your Jellyfin web interface. Depending on the configuration, it automatically selects a theme based on the current date or allows you to manually set a default theme.
 
+> **This is a fork of [CodeDevMLH/Jellyfin-Seasonals](https://github.com/CodeDevMLH/Jellyfin-Seasonals)** with every animation rewritten:
+> - **One WebGL 2 engine** for all 36 themes, built on [three.js](https://threejs.org) (real 3D, shaders, lighting) and [cannon-es](https://github.com/pmndrs/cannon-es) (physics). Particles move on the GPU.
+> - **Performance mode** (`Auto` / `High` / `Low`) that saves battery.
+> - **Nothing runs during playback**: canvas, WebGL context, frame loop, timers and page observers are all removed while a video plays.
+>
+> The screenshots below still show the original animations. The rest of this text is by the original author.
+
 This plugin is based on my manual mod (see the [legacy branch](https://github.com/CodeDevMLH/Jellyfin-Seasonals/tree/legacy)), which builds up on the awesome work of [BobHasNoSoul-jellyfin-mods](https://github.com/BobHasNoSoul/jellyfin-mods).
 
 ![logo](https://raw.githubusercontent.com/CodeDevMLH/Jellyfin-Seasonals/refs/heads/main/logo.png)
@@ -42,6 +49,7 @@ This plugin is based on my manual mod (see the [legacy branch](https://github.co
     <img width="525" height="595" alt="client_menu" src="https://github.com/user-attachments/assets/19eca846-3465-4dcb-9259-e346b437fdde" />        
     </details>
     
+- **Performance Mode**: `Low` draws about half the effects at 30 fps and at normal pixel density, without antialiasing. `Auto` picks it on battery power, phones, TVs, weak devices, with data saver on, or when the frame rate drops. It also shows a still picture if the system asks for reduced motion. Set the default in the admin page; users can override it in their client settings. Browsers only reveal the battery state in Chromium over HTTPS (or localhost).
 - **TV Layout Auto-Disable (Performance)**: Automatically disable Seasonals visual effects on TV display layouts (smart TVs, consoles, etc.) by default to optimize performance and prevent lag. TV users can still manually override this in their client settings.
 
 ## Overview
@@ -149,7 +157,7 @@ To install this plugin, you will first need to add the repository in Jellyfin.
 3.  Click the **+ New Repository** button to add a new repository.
 4.  Enter a name for the repo and paste the following URL into the 'Repository URL' field:
    ```bash
-   https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-manifest/refs/heads/main/manifest.json
+   https://raw.githubusercontent.com/LudoMinecraft/Jellyfin-Seasonals/refs/heads/main/manifest.json
    ```
 5.  Click **Add**.
 6.  Go to the **Available** tab at the top.
@@ -184,6 +192,7 @@ After installation and restart:
     *   **Enable Seasonals**: Toggle the entire plugin on or off.
     *   **Automate Season Selection**: If enabled, the plugin selects the theme based on active rules. Otherwise, it falls back to the manual **Standard Season** selected below.
     *   **Allow Client-Side Toggle**: If enabled, users will see a settings button to toggle Seasonals locally (stored in browser local storage).
+    *   **Performance Mode**: Default quality for all clients (`Auto`, `High` or `Low`).
     *   **Disable for TVs by Default**: If enabled, visual effects are turned off by default on TV display layouts (smart TVs, consoles, etc.) to prevent lag. TV users can manually turn it back on via their client settings.
     *   **Client Menu Location / Client Menu Location (Mobile)**: Choose where the client-side settings button is displayed (`Navbar`, `Sidebar`, or `Both`) for desktop and mobile clients.
 3.  **Save** your settings.
@@ -221,9 +230,13 @@ If you want to build the plugin yourself:
     ```
 4.  The compiled DLL and resources will be in bin/Publish.
 
+The animation engine is already built in `Jellyfin.Plugin.Seasonals/Web/engine.js`. Only if you change `web-src/`, rebuild it first with Node.js: `npm ci && npm run build` in that folder.
+
 ## Troubleshooting
 
 ### Effects Not Showing
+0. **Check WebGL 2**: the animations need it. The browser console shows a warning when it is missing.
+
 1. **Verify plugin installation**:
    - Check that the plugin appears in the jellyfin admin panel
    - Ensure that the plugin is enabled and active

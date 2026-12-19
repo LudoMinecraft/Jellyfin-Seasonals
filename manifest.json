@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/CodeDevMLH/Jellyfin-Seasonals/refs/heads/main/logo.png",
     "versions": [
       {
+        "version": "4.0.0.0",
+        "changelog": "- feat: Rewrite all animations on one WebGL 2 engine (three.js, cannon-es)\n- feat: Add performance mode (Auto, High, Low) to save battery\n- perf: Remove every canvas, timer and page observer while a video plays",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "",
+        "checksum": "",
+        "timestamp": ""
+      },
+      {
         "version": "3.4.1.0",
         "changelog": "- feat: Offset configuration page sticky footer when dashboard sidebar drawer is visible\n- fix: Update configuration refresh notice icon to solid info variant",
         "targetAbi": "10.11.0.0",

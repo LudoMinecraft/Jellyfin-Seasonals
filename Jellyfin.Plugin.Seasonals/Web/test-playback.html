@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seasonals playback check</title>
+    <link rel="stylesheet" href="seasonals.css">
+</head>
+<body style="background:#101010;color:#eee;font:15px monospace">
+    <!-- Runs the real seasonals.js against a fake Jellyfin page and proves that nothing is left running during a film. -->
+    <div class="skinHeader"><div class="headerRight"><button class="headerUserButton">user</button></div></div>
+    <pre id="log">running...</pre>
+    <script>
+        // Count everything that could cost a frame
+        const count = { frames: 0, timers: 0, callbacks: 0 };
+        const wrap = (name, key) => { const real = window[name]; window['real_' + name] = real.bind(window); window[name] = (f, ...a) => real.call(window, (...b) => { count[key]++; return f(...b); }, ...a); };
+        wrap('requestAnimationFrame', 'frames'); wrap('setTimeout', 'timers'); wrap('setInterval', 'timers');
+        const RealObserver = MutationObserver;
+        window.MutationObserver = class extends RealObserver { constructor(f) { super((...a) => { count.callbacks++; f(...a); }); } };
+
+        localStorage.clear();
+        const mode = new URLSearchParams(location.search).get('mode') || 'High';
+        window.fetch = async () => ({ ok: true, json: async () => ({ IsEnabled: true, AutomateSeasonSelection: false, SelectedSeason: 'christmas', PerformanceMode: mode }) });
+    </script>
+    <script src="seasonals.js"></script>
+    <script>
+        const wait = ms => new Promise(f => real_setTimeout(f, ms)), lines = [];
+        const check = (name, ok, info = '') => lines.push(`${ok ? 'PASS' : 'FAIL'}  ${name} ${info}`);
+        const until = async f => { for (let i = 0; i < 100 && !f(); i++) await wait(100); };
+        const stage = () => document.querySelectorAll('.seasonals-stage').length;
+        const button = () => !!document.querySelector('.seasonal-settings-button');
+        const measure = async ms => { Object.keys(count).forEach(k => count[k] = 0); await wait(ms); return { ...count }; };
+        const film = document.createElement('div');
+        film.className = 'videoPlayerContainer';
+        film.innerHTML = '<video></video><div class="osd"></div>';
+        // What Jellyfin's own page does while a film plays: subtitles, progress bar, idle mouse class
+        const noise = () => { for (let i = 0; i < 20; i++) { film.lastChild.textContent = i; film.lastChild.className = 'osd' + i; document.body.classList.toggle('mouseIdle'); document.querySelector('.headerRight').style.opacity = i / 20; } };
+
+        (async () => {
+            await until(() => document.querySelector('.seasonals-on'));
+            let c = await measure(1000);
+            check('home page animates', stage() === 1 && c.frames > 5, JSON.stringify(c));
+            check('settings button present', button());
+
+            document.body.prepend(film);
+            await wait(800);
+            check('canvas removed when a film starts', stage() === 0 && !document.querySelector('canvas'));
+            const busy = measure(3000);
+            for (let i = 0; i < 25; i++) { noise(); await wait(100); }
+            c = await busy;
+            check('0 frames, 0 timers, 0 observer callbacks in 3 s of film', c.frames + c.timers + c.callbacks === 0, JSON.stringify(c));
+
+            film.remove();
+            await until(() => document.querySelector('.seasonals-on'));
+            check('animations come back after the film', stage() === 1);
+
+            location.hash = '#/video';
+            await wait(300);
+            check('stops as soon as the player page opens', stage() === 0);
+            document.body.prepend(film); await wait(50); film.classList.add('hide'); history.back();
+            await until(() => document.querySelector('.seasonals-on'));
+            check('comes back when the player is hidden', stage() === 1);
+
+            document.body.classList.add('dashboardDocument'); await wait(100);
+            check('hidden on the dashboard', stage() === 0);
+            document.body.classList.remove('dashboardDocument');
+            await until(() => document.querySelector('.seasonals-on'));
+            check('one canvas at most', stage() === 1);
+            document.getElementById('log').textContent = lines.join('\n');
+        })();
+    </script>
+</body>
+</html>
